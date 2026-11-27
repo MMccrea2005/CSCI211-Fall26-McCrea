@@ -1,11 +1,4 @@
-// let day1weather = document.querySelector("#day1weather"); made these, might need it later. or maybe not. who knows
-// let day1temp = document.querySelector("#day1temp");
-
-// let day2weather = document.querySelector("#day2weather");
-// let day2temp = document.querySelector("#day2temp");
-
-// let day3weather = document.querySelector("#day3weather");
-// let day3temp = document.querySelector("#day3temp");
+// Function to create cards
 
 let container = document.querySelector(".container");
 
@@ -30,3 +23,23 @@ function createDailyWeather(container, dateText, tempText, weatherText){
 createDailyWeather(container, "Monday", "80°", "Sunny");
 createDailyWeather(container, "Tuesday", "-20°", "Snow");
 createDailyWeather(container, "Wednesday", "35°", "Cloudy");
+
+
+
+// Button to switch between light and dark themes
+
+const themeButton = document.querySelector("#themes");
+
+function selectTheme(){
+
+    if (themeButton.value == "light") {
+        document.body.classList.remove("theme-dark");
+        document.body.classList.add("theme-light");
+    }
+
+    if (themeButton.value == "dark") {
+        document.body.classList.remove("theme-light");
+        document.body.classList.add("theme-dark");
+    }
+}
+themeButton.addEventListener("change", selectTheme);

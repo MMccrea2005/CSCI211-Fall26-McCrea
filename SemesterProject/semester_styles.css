@@ -24,11 +24,26 @@ body {
 .card {
     border: 1px solid #a3b18a;
     width: 33%;
-    float: left;
-    clear: left;
     margin: auto;
     text-align: center;
     margin-top: 10px;
     color: #dad7cd;
     font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif
+}
+
+#themes {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+    border: 1px solid #a3b18a;
+    padding: 5px;
+}
+
+.theme-dark {
+    background-color: black;
+}
+
+.theme-light {
+    background-color: #344e41;
 }
