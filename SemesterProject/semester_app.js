@@ -68,3 +68,19 @@ threeDays.addEventListener("change", selectAmount);
 fiveDays.addEventListener("change", selectAmount);
 
 // Button to switch between fahrenheight and celsius
+const metric = document.querySelector("#metric");
+const imperial = document.querySelector("#imperial");
+
+function selectTemp(){
+    if (metric.checked == true) {
+
+    }
+
+    if (imperial.checked == true) {
+        
+    }
+
+}
+
+metric.addEventListener("change", selectTemp);
+imperial.addEventListener("change", selectTemp);
