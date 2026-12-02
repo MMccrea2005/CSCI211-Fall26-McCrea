@@ -10,22 +10,33 @@
 <body>
     <h1>CSCI211: Weather Reporting Page</h1>
     <div class="button-container">
+
         <label for="themes">Choose a theme: </label>
         <select name="themes" id="themes">
             <option value="light">Light Mode</option>
             <option value="dark">Dark Mode</option>
         </select>
+
         <label for="city">Choose a city: </label>
         <select name="city" id="button">
             <option value="GreatFalls">Great Falls</option>
             <option value="Missoula">Missoula</option>
             <option value="Helena">Helena</option>
         </select>
-        <label for="amount">Choose how many days: </label>
-        <select name="amount" id="button">
+
+        <!-- <label for="amount">Choose how many days: </label>
+        <select name="amount" id="amount">
             <option value="three">Three Days</option>
             <option value="five">Five Days</option>
-        </select>
+        </select> -->
+        <div class="radioButtons">
+        <input type="radio" id="threeDays" name="amountButtons" value="Three Days">
+        <label for="threeDays">Three Days</label>
+
+        <input type="radio" id="fiveDays" name="amountButtons" value="Five Days">
+        <label for="threeDays">Five Days</label>
+        </div>
+
     </div>
     <div class="container">
 

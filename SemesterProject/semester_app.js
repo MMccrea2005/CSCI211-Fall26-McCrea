@@ -15,14 +15,17 @@ function createDailyWeather(container, dateText, tempText, weatherText){
     let weather = document.createElement("p")
     weather.textContent = weatherText;
 
-
     card.append(date,temp,weather);
     container.append(card);
+
+    return card;
 }
 
-createDailyWeather(container, "Monday", "80°", "Sunny");
-createDailyWeather(container, "Tuesday", "-20°", "Snow");
-createDailyWeather(container, "Wednesday", "35°", "Cloudy");
+let day1 = createDailyWeather(container, "Monday", "80°F", "Sunny");
+let day2 = createDailyWeather(container, "Tuesday", "-20°F", "Snow");
+let day3 = createDailyWeather(container, "Wednesday", "35°F", "Cloudy");
+let day4 = createDailyWeather(container, "Thursday", "5°F", "Windy");
+let day5 = createDailyWeather(container, "Friday", "27°F", "Rain");
 
 
 
@@ -45,3 +48,23 @@ function selectTheme(){
 themeButton.addEventListener("change", selectTheme);
 
 // Button to switch between 3 days and 5 days of forecast
+
+const threeDays = document.querySelector("#threeDays");
+const fiveDays = document.querySelector("#fiveDays");
+
+
+function selectAmount(){
+
+    if (threeDays.checked == true) {
+        day4.remove();
+        day5.remove();
+    }
+    if (fiveDays.checked == true) {
+        container.appendChild(day4);
+        container.appendChild(day5);
+    }
+}
+threeDays.addEventListener("change", selectAmount);
+fiveDays.addEventListener("change", selectAmount);
+
+// Button to switch between fahrenheight and celsius
