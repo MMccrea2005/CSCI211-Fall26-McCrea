@@ -43,3 +43,5 @@ function selectTheme(){
     }
 }
 themeButton.addEventListener("change", selectTheme);
+
+// Button to switch between 3 days and 5 days of forecast
