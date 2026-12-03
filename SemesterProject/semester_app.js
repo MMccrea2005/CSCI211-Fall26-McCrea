@@ -99,7 +99,7 @@ threeDays.addEventListener("change", selectAmount);
 fiveDays.addEventListener("change", selectAmount);
 
 // Button to switch between fahrenheight and celsius
-// Missing a way to tell what measurement we're on, add later. Started in celsius. The logic is done for now though
+// Missing a way to tell what measurement we're on, on page load, add later. Starts in celsius. The logic is done for now though
 const metric = document.querySelector("#metric");
 const imperial = document.querySelector("#imperial");
 
