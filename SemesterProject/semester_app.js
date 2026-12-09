@@ -38,43 +38,22 @@ async function getWeather(cities){
         timezone: "America/Denver"
     })
     const data = await getJSON(`${url}?${params}`);
+     console.log(`${url}?${params}`); // test line to see full link, for full json
     return data;
 }
 
-async function testWeather() {
-    const weatherData = await getWeather(cities.greatFalls);
-    console.log(weatherData.daily.temperature_2m_max[0]);
+async function setupWeather() {
+    const gfWeatherData = await getWeather(cities.greatFalls);
+    const days = []
+
+    for (let i = 0; i < 5; i++){
+        days.push(createDailyWeather(container, gfWeatherData.daily.time[i], gfWeatherData.daily.temperature_2m_max[i], gfWeatherData.daily.temperature_2m_min[i], gfWeatherData.daily.weather_code[i]));
+    }
+
+    return days;
 }
 
-testWeather();
-
-
-// defining weather variables. looks like a lot but should allow easy transfer of json to workable variables
-
-let day1date = "Monday"
-let day1high = 30
-let day1low = 20
-let day1weather = "Sunny"
-
-let day2date = "Tuesday"
-let day2high = 30
-let day2low = 20
-let day2weather = "Snow"
-
-let day3date = "Wednesday"
-let day3high = 30
-let day3low = 20
-let day3weather = "Cloudy"
-
-let day4date = "Thursday"
-let day4high = 30
-let day4low = 20
-let day4weather = "Windy"
-
-let day5date = "Friday"
-let day5high = 30
-let day5low = 20
-let day5weather = "Rain"
+setupWeather();
 
 
 // Function to create cards 
@@ -86,13 +65,13 @@ function createDailyWeather(container, dateText, highText, lowText, weatherText)
     card.className = "card";
 
     let date = document.createElement("h2") 
-    date.textContent = dateText;
+    date.textContent = `Date: ${dateText}`;
 
     let high = document.createElement("p")
-    high.textContent = highText;
+    high.textContent = `High: ${highText}`;
 
     let low = document.createElement("p")
-    low.textContent = lowText;
+    low.textContent = `Low: ${lowText}`;
     
     let weather = document.createElement("p")
     weather.textContent = weatherText;
@@ -101,7 +80,7 @@ function createDailyWeather(container, dateText, highText, lowText, weatherText)
     container.append(card);
 
 
-    // returns each card (day) as an element, and its children (date, temp, weather) as their own elements. allowing for easy manipulation for temp control 
+    // returns each card (day) as an element, and its children (date, temp, high and low) as their own elements. allowing for easy manipulation for temp control 
     return {
         card: card,
         date: date,
@@ -110,15 +89,6 @@ function createDailyWeather(container, dateText, highText, lowText, weatherText)
         weather: weather
     };
 }
-
-let day1 = createDailyWeather(container, day1date, day1high, day1low, day1weather);
-let day2 = createDailyWeather(container, day2date, day2high, day2low, day2weather);
-let day3 = createDailyWeather(container, day3date, day3high, day3low, day3weather);
-let day4 = createDailyWeather(container, day4date, day4high, day4low, day4weather);
-let day5 = createDailyWeather(container, day5date, day5high, day5low, day5weather);
-
-let fullForecast = [day1, day2, day3, day4, day5];
-let len = fullForecast.length;
 
 // Button to switch between light and dark themes
 
@@ -147,12 +117,12 @@ const fiveDays = document.querySelector("#fiveDays");
 function selectAmount(){
 
     if (threeDays.checked == true) {
-        day4.card.remove();
-        day5.card.remove();
+        days[3].card.remove();
+        days[4].card.remove();
     }
     if (fiveDays.checked == true) {
-        container.appendChild(day4.card);
-        container.appendChild(day5.card);
+        container.appendChild(days[3].card);
+        container.appendChild(days[3].card);
     }
 }
 threeDays.addEventListener("change", selectAmount);
