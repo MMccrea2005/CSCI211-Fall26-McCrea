@@ -42,6 +42,8 @@ async function getWeather(cities){
     return data;
 }
 
+
+// Put the weather data into cards. And also create them
 async function setupWeather() {
     const gfWeatherData = await getWeather(cities.greatFalls);
     const days = []
@@ -122,7 +124,7 @@ function selectAmount(){
     }
     if (fiveDays.checked == true) {
         container.appendChild(days[3].card);
-        container.appendChild(days[3].card);
+        container.appendChild(days[4].card);
     }
 }
 threeDays.addEventListener("change", selectAmount);
