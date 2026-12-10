@@ -67,6 +67,13 @@ async function getWeather(cities){
     return data;
 }
 
+// converts date object into name of day, used in card creation
+function getWeekday(date){
+    const dayofWeek = new Date(date).getDay();
+    return isNaN(dayofWeek) ? null : 
+    ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][dayofWeek];
+}
+
 
 // Put the weather data into cards. And also create them
 async function setupWeather() {
@@ -75,7 +82,7 @@ async function setupWeather() {
 
     for (let i = 0; i < 5; i++){
         days.push(createDailyWeather(container, 
-            gfWeatherData.daily.time[i], 
+            getWeekday(gfWeatherData.daily.time[i+1]), 
             `${gfWeatherData.daily.temperature_2m_max[i]}°C`, 
             `${gfWeatherData.daily.temperature_2m_min[i]}°C`, 
             WEATHER_CODES[gfWeatherData.daily.weather_code[i]]));
@@ -101,7 +108,7 @@ function createDailyWeather(container, dateText, highText, lowText, weatherText)
     card.className = "card";
 
     let date = document.createElement("h2") 
-    date.textContent = `Date: ${dateText}`;
+    date.textContent = `${dateText}`;
 
     let high = document.createElement("p")
     high.textContent = `High: ${highText}`;
