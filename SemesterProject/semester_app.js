@@ -1,6 +1,31 @@
-// API call to weather service
+// Full link to chosen paramters for comparison
+//normal link to construct it later
 const fullUrl = "https://api.open-meteo.com/v1/forecast?latitude=47.5002,46.8721,45.7833&longitude=-111.3008,-113.994,-108.5007&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=America%2FDenver"
 const url =  "https://api.open-meteo.com/v1/forecast"
+
+
+// Open Meteo weather codes
+const WEATHER_CODES = {
+0: "Clear sky",
+1: "Mostly clear",
+2: "Partly cloudy",
+3: "Overcast",
+45: "Fog",
+48: "Freezing fog",
+51: "Light drizzle",
+53: "Drizzle",
+55: "Heavy drizzle",
+61: "Light rain",
+63: "Rain",
+65: "Heavy rain",
+71: "Light snow",
+73: "Snow",
+75: "Heavy snow",
+80: "Rain showers",
+81: "Heavy rain showers",
+85: "Snow showers",
+95: "Thunderstorm"
+};
 
 
 // Define 3 cities
@@ -49,7 +74,11 @@ async function setupWeather() {
     const days = []
 
     for (let i = 0; i < 5; i++){
-        days.push(createDailyWeather(container, gfWeatherData.daily.time[i], gfWeatherData.daily.temperature_2m_max[i], gfWeatherData.daily.temperature_2m_min[i], gfWeatherData.daily.weather_code[i]));
+        days.push(createDailyWeather(container, 
+            gfWeatherData.daily.time[i], 
+            `${gfWeatherData.daily.temperature_2m_max[i]}°C`, 
+            `${gfWeatherData.daily.temperature_2m_min[i]}°C`, 
+            WEATHER_CODES[gfWeatherData.daily.weather_code[i]]));
     }
     
     threeDays.addEventListener("change", () => {selectAmount(container, days, threeDays, fiveDays);
@@ -132,12 +161,6 @@ function selectAmount(container, days, threeDays, fiveDays){
         container.appendChild(days[4].card);
     }
 }
-// threeDays.addEventListener("change", () => {selectAmount, container, days, threeDays, fiveDays});
-// fiveDays.addEventListener("change", () => {selectAmount, container, days, threeDays, fiveDays});
-
-
-
-
 
 // Button to switch between fahrenheight and celsius
 // Missing a way to tell what measurement we're on, on page load, add later. Starts in celsius. The logic is done for now though
