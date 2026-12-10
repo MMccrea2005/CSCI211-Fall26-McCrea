@@ -51,8 +51,13 @@ async function setupWeather() {
     for (let i = 0; i < 5; i++){
         days.push(createDailyWeather(container, gfWeatherData.daily.time[i], gfWeatherData.daily.temperature_2m_max[i], gfWeatherData.daily.temperature_2m_min[i], gfWeatherData.daily.weather_code[i]));
     }
+    
+    threeDays.addEventListener("change", () => {selectAmount(container, days, threeDays, fiveDays);
+    });
+    fiveDays.addEventListener("change", () => {selectAmount(container, days, threeDays, fiveDays);
+    });
 
-    return days;
+    return days;  
 }
 
 setupWeather();
@@ -116,7 +121,7 @@ const threeDays = document.querySelector("#threeDays");
 const fiveDays = document.querySelector("#fiveDays");
 
 
-function selectAmount(){
+function selectAmount(container, days, threeDays, fiveDays){
 
     if (threeDays.checked == true) {
         days[3].card.remove();
@@ -127,8 +132,8 @@ function selectAmount(){
         container.appendChild(days[4].card);
     }
 }
-threeDays.addEventListener("change", selectAmount);
-fiveDays.addEventListener("change", selectAmount);
+// threeDays.addEventListener("change", () => {selectAmount, container, days, threeDays, fiveDays});
+// fiveDays.addEventListener("change", () => {selectAmount, container, days, threeDays, fiveDays});
 
 
 
