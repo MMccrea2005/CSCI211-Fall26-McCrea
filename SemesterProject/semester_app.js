@@ -95,7 +95,7 @@ async function setupWeather() {
     fiveDays.addEventListener("change", () => {selectAmount(container, days, threeDays, fiveDays);
     });
 
-    cityButton.addEventListener("change", () => {changeWeather(container, days, cityButton);
+    cityButton.addEventListener("change", () => {changeWeather(container, days, cityButton, amountDays);
     });
 
 
@@ -111,7 +111,6 @@ async function changeWeather(container, days) {
     const misWeatherData = await getWeather(cities.missoula);
     const bilWeatherData = await getWeather(cities.billings);
     const cityButton = document.querySelector("#cityButton");
-
     if (cityButton.value == "GreatFalls") {
         days[0].card.remove()
         days[1].card.remove()
@@ -125,7 +124,11 @@ async function changeWeather(container, days) {
             `${gfWeatherData.daily.temperature_2m_max[i]}°C`, 
             `${gfWeatherData.daily.temperature_2m_min[i]}°C`, 
             WEATHER_CODES[gfWeatherData.daily.weather_code[i]]));
-        }   
+        }
+        if (amountDays === 3){
+            days[3].card.remove();
+            days[4].card.remove();
+        }
     }
 
     if (cityButton.value == "Missoula") {
@@ -141,7 +144,11 @@ async function changeWeather(container, days) {
             `${misWeatherData.daily.temperature_2m_max[i]}°C`, 
             `${misWeatherData.daily.temperature_2m_min[i]}°C`, 
             WEATHER_CODES[misWeatherData.daily.weather_code[i]]));
-        }   
+        }  
+        if (amountDays === 3){
+            days[3].card.remove();
+            days[4].card.remove();
+        } 
     }
 
     if (cityButton.value == "Billings") {
@@ -157,8 +164,13 @@ async function changeWeather(container, days) {
             `${bilWeatherData.daily.temperature_2m_max[i]}°C`, 
             `${bilWeatherData.daily.temperature_2m_min[i]}°C`, 
             WEATHER_CODES[bilWeatherData.daily.weather_code[i]]));
-        }   
+        } 
+        if (amountDays === 3){
+            days[3].card.remove();
+            days[4].card.remove();
+        }
     }
+
 }
 
 // Function to create cards 
@@ -217,18 +229,22 @@ themeButton.addEventListener("change", selectTheme);
 
 const threeDays = document.querySelector("#threeDays");
 const fiveDays = document.querySelector("#fiveDays");
-
+let amountDays = 5;
 
 function selectAmount(container, days, threeDays, fiveDays){
 
     if (threeDays.checked == true) {
         days[3].card.remove();
         days[4].card.remove();
+        amountDays = 3;
     }
     if (fiveDays.checked == true) {
         container.appendChild(days[3].card);
         container.appendChild(days[4].card);
+        amountDays = 5;
     }
+
+    return amountDays;
 }
 
 // Button to switch between fahrenheight and celsius
