@@ -79,6 +79,8 @@ function getWeekday(date){
 async function setupWeather() {
     const gfWeatherData = await getWeather(cities.greatFalls);
     const days = []
+    const cityButton = document.querySelector("#cityButton");
+
 
     for (let i = 0; i < 5; i++){
         days.push(createDailyWeather(container, 
@@ -93,11 +95,71 @@ async function setupWeather() {
     fiveDays.addEventListener("change", () => {selectAmount(container, days, threeDays, fiveDays);
     });
 
+    cityButton.addEventListener("change", () => {changeWeather(container, days, cityButton);
+    });
+
+
     return days;  
 }
 
 setupWeather();
 
+
+// Function to switch city forecast
+async function changeWeather(container, days) {
+    const gfWeatherData = await getWeather(cities.greatFalls);
+    const misWeatherData = await getWeather(cities.missoula);
+    const bilWeatherData = await getWeather(cities.billings);
+    const cityButton = document.querySelector("#cityButton");
+
+    if (cityButton.value == "GreatFalls") {
+        days[0].card.remove()
+        days[1].card.remove()
+        days[2].card.remove()
+        days[3].card.remove()
+        days[4].card.remove()
+        days.length = 0;
+        for (let i = 0; i < 5; i++){
+        days.push(createDailyWeather(container, 
+            getWeekday(gfWeatherData.daily.time[i+1]), 
+            `${gfWeatherData.daily.temperature_2m_max[i]}°C`, 
+            `${gfWeatherData.daily.temperature_2m_min[i]}°C`, 
+            WEATHER_CODES[gfWeatherData.daily.weather_code[i]]));
+        }   
+    }
+
+    if (cityButton.value == "Missoula") {
+        days[0].card.remove()
+        days[1].card.remove()
+        days[2].card.remove()
+        days[3].card.remove()
+        days[4].card.remove()
+        days.length = 0;
+        for (let i = 0; i < 5; i++){
+        days.push(createDailyWeather(container, 
+            getWeekday(misWeatherData.daily.time[i+1]), 
+            `${misWeatherData.daily.temperature_2m_max[i]}°C`, 
+            `${misWeatherData.daily.temperature_2m_min[i]}°C`, 
+            WEATHER_CODES[misWeatherData.daily.weather_code[i]]));
+        }   
+    }
+
+    if (cityButton.value == "Billings") {
+        days[0].card.remove()
+        days[1].card.remove()
+        days[2].card.remove()
+        days[3].card.remove()
+        days[4].card.remove()
+        days.length = 0;
+        for (let i = 0; i < 5; i++){
+        days.push(createDailyWeather(container, 
+            getWeekday(bilWeatherData.daily.time[i+1]), 
+            `${bilWeatherData.daily.temperature_2m_max[i]}°C`, 
+            `${bilWeatherData.daily.temperature_2m_min[i]}°C`, 
+            WEATHER_CODES[bilWeatherData.daily.weather_code[i]]));
+        }   
+    }
+}
 
 // Function to create cards 
 
