@@ -98,6 +98,10 @@ async function setupWeather() {
     cityButton.addEventListener("change", () => {changeWeather(container, days, cityButton, amountDays);
     });
 
+    metric.addEventListener("change", () => {selectTemp(container, days, metric, imperial);
+    });
+    imperial.addEventListener("change", () => {selectTemp(container, days, metric, imperial);
+    });
 
     return days;  
 }
@@ -125,6 +129,7 @@ async function changeWeather(container, days) {
             `${gfWeatherData.daily.temperature_2m_min[i]}°C`, 
             WEATHER_CODES[gfWeatherData.daily.weather_code[i]]));
         }
+        // handle amount of days selector for each seperate city
         if (amountDays === 3){
             days[3].card.remove();
             days[4].card.remove();
@@ -247,29 +252,26 @@ function selectAmount(container, days, threeDays, fiveDays){
     return amountDays;
 }
 
-// Button to switch between fahrenheight and celsius
-// Missing a way to tell what measurement we're on, on page load, add later. Starts in celsius. The logic is done for now though
-// const metric = document.querySelector("#metric");
-// const imperial = document.querySelector("#imperial");
+// function to switch between metric and imperial
+const metric = document.querySelector("#metric");
+const imperial = document.querySelector("#imperial");
+let temp = "C";
 
-// function selectTemp(){
-//     if (metric.checked == true) {
-//         day1.temp.textContent = day1temp;
-//         day2.temp.textContent = day2temp;
-//         day3.temp.textContent = day3temp;
-//         day4.temp.textContent = day4temp;
-//         day5.temp.textContent = day5temp;
-//     }
+function selectTemp(container, days, metric, imperial){
+    if (metric.checked == true){
+        for (let i = 0; i < 5; i++){
+            days[i].high.textContent = `${days[i].high}°C`;
+            days[i].low.textContent = `${days[i].low}°C`;
+            temp = "C";
+        }
+    }
+    if (imperial.checked == true){
+        for (let i = 0; i < 5; i++){
+            days[i].high.textContent = `${days[i].high * 1.8 + 32}°F`;
+            days[i].low.textContent = `${days[i].low * 1.8 + 32}°F`;
+            temp = "F";
+        }
+    }
 
-//     if (imperial.checked == true) {
-//         day1.temp.textContent = (day1temp * 1.8) + 32;
-//         day2.temp.textContent = (day2temp * 1.8) + 32;
-//         day3.temp.textContent = (day3temp * 1.8) + 32;
-//         day4.temp.textContent = (day4temp * 1.8) + 32;
-//         day5.temp.textContent = (day5temp * 1.8) + 32;
-//     }
-
-// }
-
-// metric.addEventListener("change", selectTemp);
-// imperial.addEventListener("change", selectTemp);
+    return temp;
+}
