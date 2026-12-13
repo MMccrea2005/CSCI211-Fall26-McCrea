@@ -87,7 +87,9 @@ async function setupWeather() {
             getWeekday(gfWeatherData.daily.time[i+1]), 
             `${gfWeatherData.daily.temperature_2m_max[i]}°C`, 
             `${gfWeatherData.daily.temperature_2m_min[i]}°C`, 
-            WEATHER_CODES[gfWeatherData.daily.weather_code[i]]));
+            WEATHER_CODES[gfWeatherData.daily.weather_code[i]],
+            gfWeatherData.daily.temperature_2m_max[i],
+            gfWeatherData.daily.temperature_2m_min[i]));
     }
     
     threeDays.addEventListener("change", () => {selectAmount(container, days, threeDays, fiveDays);
@@ -127,7 +129,21 @@ async function changeWeather(container, days) {
             getWeekday(gfWeatherData.daily.time[i+1]), 
             `${gfWeatherData.daily.temperature_2m_max[i]}°C`, 
             `${gfWeatherData.daily.temperature_2m_min[i]}°C`, 
-            WEATHER_CODES[gfWeatherData.daily.weather_code[i]]));
+            WEATHER_CODES[gfWeatherData.daily.weather_code[i]],
+            gfWeatherData.daily.temperature_2m_max[i],
+            gfWeatherData.daily.temperature_2m_min[i]));
+        }
+        if (temp == "C"){
+            for (let i = 0; i < 5; i++){
+                days[i].high.textContent = `High: ${days[i].originalHigh}°C`;
+                days[i].low.textContent = `Low: ${days[i].originalLow}°C`;
+            }
+        } 
+        if (temp == "F"){
+            for (let i = 0; i < 5; i++){
+                days[i].high.textContent = `High: ${days[i].originalHigh * 1.8 + 32}°F`;
+                days[i].low.textContent = `Low: ${days[i].originalLow * 1.8 + 32}°F`;
+            }
         }
         // handle amount of days selector for each seperate city
         if (amountDays === 3){
@@ -148,8 +164,22 @@ async function changeWeather(container, days) {
             getWeekday(misWeatherData.daily.time[i+1]), 
             `${misWeatherData.daily.temperature_2m_max[i]}°C`, 
             `${misWeatherData.daily.temperature_2m_min[i]}°C`, 
-            WEATHER_CODES[misWeatherData.daily.weather_code[i]]));
+            WEATHER_CODES[misWeatherData.daily.weather_code[i]],
+            misWeatherData.daily.temperature_2m_max[i],
+            misWeatherData.daily.temperature_2m_min[i]));
         }  
+        if (temp == "C"){
+            for (let i = 0; i < 5; i++){
+                days[i].high.textContent = `High: ${days[i].originalHigh}°C`;
+                days[i].low.textContent = `Low: ${days[i].originalLow}°C`;
+            }
+        } 
+        if (temp == "F"){
+            for (let i = 0; i < 5; i++){
+                days[i].high.textContent = `High: ${days[i].originalHigh * 1.8 + 32}°F`;
+                days[i].low.textContent = `Low: ${days[i].originalLow * 1.8 + 32}°F`;
+            }
+        }
         if (amountDays === 3){
             days[3].card.remove();
             days[4].card.remove();
@@ -168,8 +198,22 @@ async function changeWeather(container, days) {
             getWeekday(bilWeatherData.daily.time[i+1]), 
             `${bilWeatherData.daily.temperature_2m_max[i]}°C`, 
             `${bilWeatherData.daily.temperature_2m_min[i]}°C`, 
-            WEATHER_CODES[bilWeatherData.daily.weather_code[i]]));
+            WEATHER_CODES[bilWeatherData.daily.weather_code[i]],
+            bilWeatherData.daily.temperature_2m_max[i],
+            bilWeatherData.daily.temperature_2m_min[i]));
         } 
+        if (temp == "C"){
+            for (let i = 0; i < 5; i++){
+                days[i].high.textContent = `High: ${days[i].originalHigh}°C`;
+                days[i].low.textContent = `Low: ${days[i].originalLow}°C`;
+            }
+        } 
+        if (temp == "F"){
+            for (let i = 0; i < 5; i++){
+                days[i].high.textContent = `High: ${days[i].originalHigh * 1.8 + 32}°F`;
+                days[i].low.textContent = `Low: ${days[i].originalLow * 1.8 + 32}°F`;
+            }
+        }
         if (amountDays === 3){
             days[3].card.remove();
             days[4].card.remove();
@@ -182,7 +226,7 @@ async function changeWeather(container, days) {
 
 let container = document.querySelector(".container");
 
-function createDailyWeather(container, dateText, highText, lowText, weatherText){
+function createDailyWeather(container, dateText, highText, lowText, weatherText, originalHigh, originalLow){
     let card = document.createElement("div");
     card.className = "card";
 
@@ -208,7 +252,9 @@ function createDailyWeather(container, dateText, highText, lowText, weatherText)
         date: date,
         high: high,
         low: low,
-        weather: weather
+        weather: weather,
+        originalHigh: originalHigh,
+        originalLow: originalLow
     };
 }
 
@@ -260,15 +306,15 @@ let temp = "C";
 function selectTemp(container, days, metric, imperial){
     if (metric.checked == true){
         for (let i = 0; i < 5; i++){
-            days[i].high.textContent = `${days[i].high}°C`;
-            days[i].low.textContent = `${days[i].low}°C`;
+            days[i].high.textContent = `High: ${days[i].originalHigh}°C`;
+            days[i].low.textContent = `Low: ${days[i].originalLow}°C`;
             temp = "C";
         }
     }
     if (imperial.checked == true){
         for (let i = 0; i < 5; i++){
-            days[i].high.textContent = `${days[i].high * 1.8 + 32}°F`;
-            days[i].low.textContent = `${days[i].low * 1.8 + 32}°F`;
+            days[i].high.textContent = `High: ${days[i].originalHigh * 1.8 + 32}°F`;
+            days[i].low.textContent = `Low: ${days[i].originalLow * 1.8 + 32}°F`;
             temp = "F";
         }
     }
