@@ -141,8 +141,8 @@ async function changeWeather(container, days) {
         } 
         if (temp == "F"){
             for (let i = 0; i < 5; i++){
-                days[i].high.textContent = `High: ${days[i].originalHigh * 1.8 + 32}°F`;
-                days[i].low.textContent = `Low: ${days[i].originalLow * 1.8 + 32}°F`;
+                days[i].high.textContent = `High: ${Math.round(days[i].originalHigh * 1.8 + 32)}°F`;
+                days[i].low.textContent = `Low: ${Math.round(days[i].originalLow * 1.8 + 32)}°F`;
             }
         }
         // handle amount of days selector for each seperate city
@@ -176,8 +176,8 @@ async function changeWeather(container, days) {
         } 
         if (temp == "F"){
             for (let i = 0; i < 5; i++){
-                days[i].high.textContent = `High: ${days[i].originalHigh * 1.8 + 32}°F`;
-                days[i].low.textContent = `Low: ${days[i].originalLow * 1.8 + 32}°F`;
+                days[i].high.textContent = `High: ${Math.round(days[i].originalHigh * 1.8 + 32)}°F`;
+                days[i].low.textContent = `Low: ${Math.round(days[i].originalLow * 1.8 + 32)}°F`;
             }
         }
         if (amountDays === 3){
@@ -210,8 +210,8 @@ async function changeWeather(container, days) {
         } 
         if (temp == "F"){
             for (let i = 0; i < 5; i++){
-                days[i].high.textContent = `High: ${days[i].originalHigh * 1.8 + 32}°F`;
-                days[i].low.textContent = `Low: ${days[i].originalLow * 1.8 + 32}°F`;
+                days[i].high.textContent = `High: ${Math.round(days[i].originalHigh * 1.8 + 32)}°F`;
+                days[i].low.textContent = `Low: ${Math.round(days[i].originalLow * 1.8 + 32)}°F`;
             }
         }
         if (amountDays === 3){
@@ -313,8 +313,8 @@ function selectTemp(container, days, metric, imperial){
     }
     if (imperial.checked == true){
         for (let i = 0; i < 5; i++){
-            days[i].high.textContent = `High: ${days[i].originalHigh * 1.8 + 32}°F`;
-            days[i].low.textContent = `Low: ${days[i].originalLow * 1.8 + 32}°F`;
+            days[i].high.textContent = `High: ${Math.round(days[i].originalHigh * 1.8 + 32)}°F`;
+            days[i].low.textContent = `Low: ${Math.round(days[i].originalLow * 1.8 + 32)}°F`;
             temp = "F";
         }
     }
