@@ -48,23 +48,36 @@ const cities = {
 async function getJSON(url) {
     const response = await fetch(url);
     if (!response.ok){
-        throw error(`Requested failed: ${response.status}`)
+        throw new error(`Request failed: ${response.status}`)
     }
     return response.json();
 }
 
 
 // Search parameters with  URL
+let statusMsg = document.querySelector("#status");
+function showStatus(message){
+    statusMsg.textContent = message
+}
+
 async function getWeather(cities){
-    const params = new URLSearchParams({
-        latitude: cities.latitude,
-        longitude: cities.longitude,
-        daily: "weather_code,temperature_2m_max,temperature_2m_min",
-        timezone: "America/Denver"
-    })
-    const data = await getJSON(`${url}?${params}`);
-     console.log(`${url}?${params}`); // test line to see full link, for full json
-    return data;
+
+    showStatus("Loading weather");
+
+    try{
+        const params = new URLSearchParams({
+            latitude: cities.latitude,
+            longitude: cities.longitude,
+            daily: "weather_code,temperature_2m_max,temperature_2m_min",
+            timezone: "America/Denver"
+        })
+        const data = await getJSON(`${url}?${params}`);
+        showStatus("");
+        return data;
+    } catch (error) {
+        console.error(error);
+        showStatus("Couldn't get weather. Try again");
+    }
 }
 
 // converts date object into name of day, used in card creation
@@ -221,6 +234,11 @@ async function changeWeather(container, days) {
     }
 
 }
+
+// Create current date
+let currentDate = new Date();
+document.getElementById("currentDate").innerHTML = currentDate.toDateString();
+
 
 // Function to create cards 
 
